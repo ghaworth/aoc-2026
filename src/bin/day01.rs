@@ -21,8 +21,26 @@ fn part1(input: &str) -> usize {
     total
 }
 
-fn part2(input: &str) -> u64 {
-    todo!()
+fn part2(input: &str) -> usize {
+    let mut counters: [u32; 997] = [0; 997];
+    for line in input.lines() {
+        let id = line.parse::<usize>().unwrap();
+        counters[id] += 1;
+    }
+
+    let mut id_counts = counters
+        .into_iter()
+        .enumerate()
+        .filter(|p| p.1 != 0)
+        .collect::<Vec<(usize, u32)>>();
+    id_counts.sort_by_key(|p| p.1);
+
+    let mut total = 1;
+    for id in id_counts.iter().take(3) {
+        total *= id.0;
+    }
+
+    total
 }
 
 fn main() {
@@ -70,5 +88,8 @@ mod tests {
     #[test]
     fn part1_example() {
         assert_eq!(part1(EXAMPLE), 186276); // expected answer from the puzzle text
+    }
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), 193050);
     }
 }
