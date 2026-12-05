@@ -13,7 +13,17 @@ fn colour(c: char) -> usize {
 }
 
 fn part1(input: &str) -> u64 {
-    todo!()
+    let mut current_colour = 0;
+    let mut total: u64 = 0;
+
+    for instruction in input.trim().chars() {
+        let target = colour(instruction);
+        let distance = 0;
+        total += distance;
+        current_colour = target;
+    }
+
+    total
 }
 
 fn part2(input: &str) -> u64 {
@@ -44,6 +54,9 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        assert_eq!(part1(EXAMPLE), 0); // expected answer from the puzzle text
+        assert_eq!(part1("obbvb"), 16);
+        assert_eq!(part1("roygbv"), 11);
+        assert_eq!(part1("vbgyor"), 30);
+        assert_eq!(part1("vvvvvv"), 35);
     }
 }
