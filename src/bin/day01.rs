@@ -1,15 +1,24 @@
 use std::fs;
 
-fn part1(input: &str) -> u64 {
-    let mut counters: [u32; 996] = [0; 996];
+fn part1(input: &str) -> usize {
+    let mut counters: [u32; 997] = [0; 997];
     for line in input.lines() {
         let id = line.parse::<usize>().unwrap();
         counters[id] += 1;
-        println!("{}", counters[57]);
-        println!("{}", counters[43]);
     }
 
-    todo!()
+    let mut id_counts = counters
+        .into_iter()
+        .enumerate()
+        .collect::<Vec<(usize, u32)>>();
+    id_counts.sort_by_key(|p| p.1);
+
+    let mut total = 1;
+    for id in id_counts.iter().rev().take(3) {
+        total *= id.0;
+    }
+
+    total
 }
 
 fn part2(input: &str) -> u64 {
