@@ -18,7 +18,8 @@ fn part1(input: &str) -> u64 {
 
     for instruction in input.trim().chars() {
         let target = colour(instruction);
-        let distance = 0;
+        let steps = ((target + 6 - current_colour) % 6) as u64;
+        let distance = if steps == 0 { 6 } else { steps };
         total += distance;
         current_colour = target;
     }
@@ -48,9 +49,6 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    // Worked example from the puzzle text.
-    const EXAMPLE: &str = "";
 
     #[test]
     fn part1_example() {
