@@ -28,7 +28,15 @@ fn part1(input: &str) -> u64 {
 }
 
 fn part2(input: &str) -> u64 {
-    todo!()
+    let mut current_colour = 0;
+    let mut total: u64 = 0;
+    let mut colour_counters: [u32; 6] = [0; 6];
+
+    for instruction in input.trim().chars() {
+        colour_counters[colour(instruction)] += 1;
+    }
+
+    for _ in 0..input.trim().len() {}
 }
 
 fn main() {
