@@ -12,15 +12,22 @@ fn colour(c: char) -> usize {
     }
 }
 
+fn distance(from: usize, to: usize) -> u64 {
+    let steps = ((to + 6 - from) % 6) as u64;
+    if steps == 0 {
+        6
+    } else {
+        steps
+    }
+}
+
 fn part1(input: &str) -> u64 {
     let mut current_colour = 0;
     let mut total: u64 = 0;
 
     for instruction in input.trim().chars() {
         let target = colour(instruction);
-        let steps = ((target + 6 - current_colour) % 6) as u64;
-        let distance = if steps == 0 { 6 } else { steps };
-        total += distance;
+        total += distance(current_colour, target);
         current_colour = target;
     }
 
@@ -36,7 +43,17 @@ fn part2(input: &str) -> u64 {
         colour_counters[colour(instruction)] += 1;
     }
 
-    for _ in 0..input.trim().len() {}
+    for _ in 0..input.trim().len() {
+        let mut candidate = current_colour;
+        while colour_counters[candidate] == 0 {
+            candidate = (candidate + 5) % 6;
+        }
+        total += distance(current_colour, candidate);
+        colour_counters[candidate] -= 1;
+        current_colour = candidate;
+    }
+
+    total
 }
 
 fn main() {
