@@ -49,6 +49,12 @@ fn part2(input: &str) -> u64 {
                     for b in 1..max {
                         // b ≥ 1
                         let (r, c, a, b) = (r as i64, c as i64, a as i64, b as i64);
+                        if is_tree(&grid, r + a, c + b)
+                            && is_tree(&grid, r + a + b, c + b - a)
+                            && is_tree(&grid, r + b, c - a)
+                        {
+                            square_count += 1;
+                        }
                     }
                 }
             }
@@ -81,5 +87,15 @@ mod tests {
     fn part1_examples() {
         assert_eq!(part1("#.#.#\n.....\n#.#.#\n.....\n#.#.#"), 5);
         assert_eq!(part1("#####\n#####\n#####\n#####\n#####"), 30);
+    }
+
+    #[test]
+    fn part2_examples() {
+        assert_eq!(
+            part2("#######\n#######\n#######\n#######\n#######\n#######\n#######"),
+            196
+        );
+        assert_eq!(part2(".#...\n....#\n.....\n#....\n...#."), 1);
+        assert_eq!(part2("#.###\n.##.#\n##.##\n.#.#.\n.##.#"), 5);
     }
 }
