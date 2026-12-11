@@ -24,7 +24,15 @@ fn part1(input: &str) -> u64 {
     square_count
 }
 
-fn is_tree(grid: &[&[u8]], r: i64, c: i64) -> bool {}
+fn is_tree(grid: &[&[u8]], r: i64, c: i64) -> bool {
+    let rows = grid.len() as i64;
+    let cols = grid[0].len() as i64;
+
+    if r >= rows || r < 0 || c >= cols || c < 0 {
+        return false;
+    }
+    grid[r as usize][c as usize] == b'#'
+}
 
 fn part2(input: &str) -> u64 {
     let grid: Vec<&[u8]> = input.lines().map(|line| line.as_bytes()).collect();
