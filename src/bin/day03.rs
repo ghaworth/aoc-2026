@@ -25,7 +25,27 @@ fn part1(input: &str) -> u64 {
 }
 
 fn part2(input: &str) -> u64 {
-    todo!()
+    let grid: Vec<&[u8]> = input.lines().map(|line| line.as_bytes()).collect();
+    let rows = grid.len();
+    let cols = grid[0].len();
+    let max = rows.max(cols);
+    let mut square_count: u64 = 0;
+
+    for r in 0..rows {
+        for c in 0..cols {
+            if grid[r][c] == b'#' {
+                for a in 0..max {
+                    // a ≥ 0
+                    for b in 1..max {
+                        // b ≥ 1
+                        let (r, c, a, b) = (r as i64, c as i64, a as i64, b as i64);
+                    }
+                }
+            }
+        }
+    }
+
+    square_count
 }
 
 fn main() {
